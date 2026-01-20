@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaniPupuk - Pesan via WhatsApp</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #e8f5e9; margin: 0; padding: 20px; }
+        .container { max-width: 500px; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); margin: auto; }
+        h2 { color: #2e7d32; text-align: center; margin-bottom: 20px; }
+        label { display: block; margin-top: 15px; font-weight: bold; color: #333; }
+        input, select { width: 100%; padding: 12px; margin-top: 5px; border: 2px solid #ddd; border-radius: 8px; box-sizing: border-box; font-size: 14px; }
+        input:focus { border-color: #4caf50; outline: none; }
+        button { width: 100%; background-color: #25d366; color: white; border: none; padding: 15px; margin-top: 25px; border-radius: 8px; cursor: pointer; font-size: 16px; font-weight: bold; transition: 0.3s; }
+        button:hover { background-color: #128c7e; transform: translateY(-2px); }
+        .footer { text-align: center; margin-top: 20px; font-size: 12px; color: #777; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Pemesanan Pupuk</h2>
+    
+    <form id="orderForm">
+        <label>Nama Kelompok Tani:</label>
+        <input type="text" id="kelompok" placeholder="Contoh: Tani Makmur" required>
+
+        <label>Nama Petani:</label>
+        <input type="text" id="nama" placeholder="Nama lengkap Anda" required>
+
+        <label>Jenis Pupuk:</label>
+        <select id="jenis">
+            <option value="Urea">Urea</option>
+            <option value="NPK Phonska">NPK Phonska</option>
+            <option value="ZA">ZA</option>
+            <option value="SP-36">SP-36</option>
+            <option value="Organik">Pupuk Organik</option>
+        </select>
+
+        <label>Jumlah (Karung):</label>
+        <input type="number" id="jumlah" min="1" value="1" required>
+
+        <button type="button" onclick="kirimWA()">Kirim Pesanan via WhatsApp</button>
+    </form>
+    
+    <div class="footer">Aplikasi Layanan Petani Lokal</div>
+</div>
+
+<script>
+    function kirimWA() {
+        // Ambil data dari form
+        const kelompok = document.getElementById('kelompok').value;
+        const nama = document.getElementById('nama').value;
+        const jenis = document.getElementById('jenis').value;
+        const jumlah = document.getElementById('jumlah').value;
+        
+        // Ganti nomor ini dengan nomor WhatsApp kamu (awali dengan 62)
+        const noHP = "621268646899"; 
+
+        // Jika form kosong, beri peringatan
+        if(kelompok == "" || nama == "") {
+            alert("Harap isi semua data!");
+            return;
+        }
+
+        // Susun pesan WhatsApp
+        const pesan = `Halo, saya ingin pesan pupuk:%0A%0A` +
+                      `*Kelompok Tani:* ${kelompok}%0A` +
+                      `*Nama Petani:* ${nama}%0A` +
+                      `*Jenis Pupuk:* ${jenis}%0A` +
+                      `*Jumlah:* ${jumlah} Karung%0A%0A` +
+                      `Mohon segera diproses, terima kasih.`;
+
+        // Buka link WhatsApp
+        const url = `https://wa.me/${noHP}?text=${pesan}`;
+        window.open(url, '_blank');
+    }
+</script>
+
+</body>
+</html>
